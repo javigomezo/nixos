@@ -1,10 +1,10 @@
 {
   flake.modules.homeManager.nixvim = {pkgs, ...}: {
-    home.packages = with pkgs; [
-      # nodePackages.jsonlint
-      hadolint
-      #      tflint
-    ];
+    # home.packages = with pkgs; [
+    #   # nodePackages.jsonlint
+    #   hadolint
+    #   #      tflint
+    # ];
 
     programs.nixvim.plugins.lint = {
       enable = true;

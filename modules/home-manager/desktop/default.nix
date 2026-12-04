@@ -8,6 +8,7 @@
       cli
       monitors
       noctalia
+      luciole
       gtk
       cliphist
       kitty
@@ -29,7 +30,7 @@
         # Artcraft Suite
         deckcraft
         gridcraft
-        # pdfcraft
+        pdfcraft
         photocraft
         wordcraft
         # bambu-studio

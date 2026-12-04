@@ -33,6 +33,7 @@
           };
         };
 
+        theme.templates.builtin_ids = ["luciole"];
         bar.widgets.enabled = false;
         bar.main = {
           background_opacity = lib.mkForce 0;

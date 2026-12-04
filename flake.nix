@@ -77,10 +77,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # noctalia = {
-    #   url = "github:noctalia-dev/noctalia";
-    #   # inputs.nixpkgs.follows = "nixpkgs"; # Commented out to allow cache
-    # };
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      # inputs.nixpkgs.follows = "nixpkgs"; # Commented out to allow cache
+    };
     autofirma-nix = {
       # url = "github:nix-community/autofirma-nix"; # For nixpkgs-unstable
       url = "github:nix-community/autofirma-nix/develop"; # For NixOS 25.05
