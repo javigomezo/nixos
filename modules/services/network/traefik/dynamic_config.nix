@@ -178,7 +178,7 @@
                   X-Robots-Tag: "none,noarchive,nosnippet,notranslate,noimageindex"
             authelia:
               forwardAuth:
-                address: "http://127.0.0.1:9091/api/verify?rd=https://authelia.${config.sops.placeholder.fqdn}"
+                address: "http://127.0.0.1:9091/api/authz/forward-auth?rd=https://authelia.${config.sops.placeholder.fqdn}"
                 maxResponseBodySize: 1048576
                 trustForwardHeader: true
                 authResponseHeaders:

@@ -9,6 +9,11 @@
           endpoints:
             enable_pprof: false
             enable_expvars: false
+            authz:
+              forward-auth:
+                implementation: 'ForwardAuth'
+                # auth_strategies:
+                #   - name : 'CookieSession'
           disable_healthcheck: true
         log:
           level: warn
@@ -67,7 +72,7 @@
 
         password_policy:
           standard:
-            enabled: false
+            enabled: true
             min_length: 16
             max_length: 0
             require_uppercase: true
@@ -102,7 +107,7 @@
         regulation:
           max_retries: 3
           find_time: 2m
-          ban_time: 5m
+          ban_time: 1h
 
         storage:
           local:
