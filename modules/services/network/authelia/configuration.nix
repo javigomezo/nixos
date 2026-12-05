@@ -129,7 +129,7 @@
                 key: ${config.sops.placeholder."authelia/private_key"}
             enable_client_debug_messages: false
             minimum_parameter_entropy: 8
-            enforce_pkce: public_clients_only
+            enforce_pkce: always
             enable_pkce_plain_challenge: false
             enable_jwt_access_token_stateless_introspection: false
             discovery_signed_response_alg: none
@@ -177,8 +177,8 @@
                 client_name: Immich OIDC
                 client_secret: ${config.sops.placeholder."authelia/immich_client_secret"}
                 public: false
-                require_pkce: false
-                pkce_challenge_method: ""
+                require_pkce: true
+                pkce_challenge_method: S256
                 authorization_policy: two_factor
                 # consent_mode: pre-configured
                 # token_endpoint_auth_method: "client_secret_post"
@@ -197,7 +197,7 @@
                   - authorization_code
                 access_token_signed_response_alg: "none"
                 userinfo_signed_response_alg: "none"
-                token_endpoint_auth_method: "client_secret_post"
+                token_endpoint_auth_method: "client_secret_basic"
       '';
     };
   };
