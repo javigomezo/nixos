@@ -3,6 +3,7 @@
     imports = with self.nixosModules; [
       obsidianLiveSync
       scrutiny
+      synch
       teamSpeak
       telegramNotify
     ];

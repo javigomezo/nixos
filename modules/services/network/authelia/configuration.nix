@@ -198,6 +198,20 @@
                 access_token_signed_response_alg: "none"
                 userinfo_signed_response_alg: "none"
                 token_endpoint_auth_method: "client_secret_basic"
+              - client_id: synchrun
+                client_name: synchrun
+                client_secret: ${config.sops.placeholder."authelia/synch_client_secret"}
+                public: false
+                authorization_policy: two_factor
+                require_pkce: true
+                pkce_challenge_method: S256
+                redirect_uris:
+                  - https://synch.${config.sops.placeholder.fqdn}/v1/auth/callback/oidc
+                scopes:
+                  - openid
+                  - profile
+                  - email
+                token_endpoint_auth_method: "client_secret_post"
       '';
     };
   };

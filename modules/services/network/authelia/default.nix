@@ -28,6 +28,7 @@
         "authelia/certificate_chain" = {};
         "authelia/private_key" = {};
         "authelia/immich_client_secret" = {};
+        "authelia/synch_client_secret" = {};
       };
     };
 
