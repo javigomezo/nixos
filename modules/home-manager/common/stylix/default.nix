@@ -52,7 +52,7 @@
 
         targets = {
           firefox = {
-            profileNames = ["deault"];
+            profileNames = ["default"];
             colorTheme.enable = true;
           };
           hyprlock.enable = false;

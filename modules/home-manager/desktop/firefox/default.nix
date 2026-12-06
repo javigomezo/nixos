@@ -19,27 +19,65 @@
     programs.firefox = {
       enable = true;
       configPath = "${config.xdg.configHome}/mozilla/firefox";
-      policies.SecurityDevices = {
-        "OpenSC PKCS11" = "/run/current-system/sw/lib/opensc-pkcs11.so";
+      policies = {
+        SecurityDevices = {
+          "OpenSC PKCS11" = "/run/current-system/sw/lib/opensc-pkcs11.so";
+        };
+
+        # Debloat / telemetry
+        DisableTelemetry = true;
+        DisableFirefoxStudies = true;
+        DisableAccounts = true;
+        DisableFeedbackCommands = true;
+        DontCheckDefaultBrowser = true;
+        NoDefaultBookmarks = true;
+        CaptivePortal = false;
+        SearchSuggestEnabled = false;
+
+        GenerativeAI = {
+          Enabled = false;
+          Locked = true;
+        };
+
+        UserMessaging = {
+          ExtensionRecommendations = false;
+          FeatureRecommendations = false;
+          UrlbarInterventions = false;
+          MoreFromMozilla = false;
+          SkipOnboarding = true;
+        };
+
+        FirefoxHome = {
+          Search = true;
+          Pocket = false;
+          Snippets = false;
+          TopSites = false;
+          Highlights = false;
+        };
+
+        Homepage = {
+          URL = "http://nuc8i3beh:3333";
+          StartPage = "homepage";
+          Locked = false;
+        };
+
+        # Use password manager
+        PasswordManagerEnabled = false;
+        OfferToSaveLogins = false;
+        AutofillCreditCardEnabled = false;
+
+        # Hardening
+        HttpsOnlyMode = "enabled";
+        HttpAllowlist = ["http://nuc8i3beh:3333"];
+        DNSOverHTTPS = {
+          Enabled = false;
+          Locked = true;
+        };
+        OverridePostUpdatePage = "";
       };
       package = pkgs.wrapFirefox pkgs.firefox-unwrapped {
         extraPolicies = {
-          CaptivePortal = false;
-          DisableFirefoxStudies = true;
-          DisablePocket = true;
-          DisableTelemetry = true;
-          DisableFirefoxAccounts = true;
-          NoDefaultBookmarks = true;
-          OfferToSaveLogins = false;
-          OfferToSaveLoginsDefault = false;
           PasswordManagerEnabled = false;
-          FirefoxHome = {
-            Search = true;
-            Pocket = false;
-            Snippets = false;
-            TopSites = false;
-            Highlights = false;
-          };
           UserMessaging = {
             ExtensionRecommendations = false;
             SkipOnboarding = true;
