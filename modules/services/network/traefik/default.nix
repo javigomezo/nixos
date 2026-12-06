@@ -42,24 +42,30 @@
           web = {
             address = ":80";
             asDefault = true;
-            http.redirections.entryPoint = {
-              to = "websecure";
-              permanent = true;
-              scheme = "https";
+            http = {
+              aliasHeadersStrategy = "delete";
+              redirections.entryPoint = {
+                to = "websecure";
+                permanent = true;
+                scheme = "https";
+              };
             };
           };
           websecure = {
             address = ":443";
             asDefault = true;
             http3.advertisedPort = 443;
-            http.tls = {
-              certResolver = "letsencrypt";
-              domains = [
-                {
-                  main = "$DOMAIN";
-                  sans = ["*.$DOMAIN"];
-                }
-              ];
+            http = {
+              aliasHeadersStrategy = "delete";
+              tls = {
+                certResolver = "letsencrypt";
+                domains = [
+                  {
+                    main = "$DOMAIN";
+                    sans = ["*.$DOMAIN"];
+                  }
+                ];
+              };
             };
           };
           teamspeak = {

@@ -4,6 +4,19 @@
       owner = "traefik";
       path = "/var/lib/traefik/dynamic_config.yaml";
       content = ''
+        tls:
+          options:
+            default:
+              minVersion: VersionTLS12
+              sniStrict: true
+              curvePreferences:
+                - X25519MLKEM768
+                - SecP384r1MLKEM1024
+                - CurveP384
+                - CurveP521
+              cipherSuites:
+                - TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+                - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
         http:
           routers:
             traefik:
