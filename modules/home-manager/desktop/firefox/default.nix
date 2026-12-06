@@ -34,9 +34,15 @@
         CaptivePortal = false;
         SearchSuggestEnabled = false;
 
-        GenerativeAI = {
-          Enabled = false;
-          Locked = true;
+        # GenerativeAI = {
+        #   Enabled = false;
+        #   Locked = true;
+        # };
+        AIControls = {
+          Default = {
+            Value = "blocked";
+            Locked = true;
+          };
         };
 
         UserMessaging = {
@@ -49,21 +55,28 @@
 
         FirefoxHome = {
           Search = true;
-          Pocket = false;
-          Snippets = false;
           TopSites = false;
+          SponsoredTopSites = false;
           Highlights = false;
+          Stories = false;
+          SponsoredStories = false;
+        };
+
+        FirefoxSuggest = {
+          WebSuggestions = false;
+          SponsoredSuggestions = false;
+          ImproveSuggest = false;
+          Locked = true;
         };
 
         Homepage = {
           URL = "http://nuc8i3beh:3333";
           StartPage = "homepage";
-          Locked = false;
         };
 
         # Use password manager
         PasswordManagerEnabled = false;
-        OfferToSaveLogins = false;
+        # OfferToSaveLogins = false;
         AutofillCreditCardEnabled = false;
 
         # Hardening
@@ -74,15 +87,13 @@
           Locked = true;
         };
         OverridePostUpdatePage = "";
-      };
-      package = pkgs.wrapFirefox pkgs.firefox-unwrapped {
-        extraPolicies = {
-          PasswordManagerEnabled = false;
-          UserMessaging = {
-            ExtensionRecommendations = false;
-            SkipOnboarding = true;
-          };
-        };
+
+        SkipTermsOfUse = true;
+        IPProtectionAvailable = false;
+        VisualSearchEnabled = false;
+        AutofillAddressEnabled = false;
+        NetworkPrediction = false;
+        OverrideFirstRunPage = "";
       };
     };
   };
