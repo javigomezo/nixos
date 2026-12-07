@@ -18,6 +18,7 @@
       nix
       nixpkgs
       tailscale
+      telegramNotify
       openssh
       adguardHome
       tvHeadend
@@ -75,7 +76,7 @@
     };
 
     hardware.bluetooth.enable = false;
-    hardware.raspberry-pi."4".tv-hat.enable = true;
+    # hardware.raspberry-pi."4".tv-hat.enable = true;
 
     console.enable = false;
     programs.zsh.enable = true;
