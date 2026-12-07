@@ -15,6 +15,7 @@
       templates."synch.env" = {
         content = ''
           PUBLIC_URL=https://synch.${config.sops.placeholder.fqdn}
+          AUTH_EMAIL_PASSWORD=disabled
           AUTH_ALLOWED_EMAILS=https://synch.${config.sops.placeholder."synch/mail"}
           BETTER_AUTH_SECRET=${config.sops.placeholder."synch/auth_secret"}
           SYNC_TOKEN_SECRET=${config.sops.placeholder."synch/token_secret"}
