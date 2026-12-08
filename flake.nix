@@ -4,7 +4,7 @@
   inputs = {
     # Official NixOS package source, using nixos-unstable branch here
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-mine.url = "github:javigomezo/nixpkgs";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -68,22 +68,17 @@
     };
 
     pre-commit-hooks = {
-      url = "github:cachix/pre-commit-hooks.nix";
+      url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # zen-browser = {
-    #   url = "github:youwen5/zen-browser-flake";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     luciole = {
       url = "github:noctalia-dev/luciole";
       # inputs.nixpkgs.follows = "nixpkgs"; # Commented out to allow cache
     };
     autofirma-nix = {
-      # url = "github:nix-community/autofirma-nix"; # For nixpkgs-unstable
-      url = "github:nix-community/autofirma-nix/develop"; # For NixOS 25.05
+      url = "github:nix-community/autofirma-nix"; # For nixpkgs-unstable
+      #url = "github:nix-community/autofirma-nix/develop"; # For NixOS 25.05
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
