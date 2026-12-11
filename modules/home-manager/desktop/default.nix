@@ -35,7 +35,6 @@
         wordcraft
         # bambu-studio
         discord
-        vesktop
         ffmpeg
         foliate
         gamescope
