@@ -22,12 +22,13 @@
       self.nixosModules.tailscale
       self.nixosModules.users
       self.nixosModules.openssh
+      self.nixosModules.zsh
+      self.nixosModules.tmux
     ];
 
     hardware.enableRedistributableFirmware = true;
     programs = {
       git.enable = true;
-      zsh.enable = true;
       nix-ld = {
         enable = true;
         libraries = [];

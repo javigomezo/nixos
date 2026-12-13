@@ -62,7 +62,7 @@
         qimgv
         seahorse
         stable.qmk
-        teamspeak6-client
+        # teamspeak6-client
         unrar
         wtype
         wl-clipboard

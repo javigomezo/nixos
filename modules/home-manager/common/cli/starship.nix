@@ -1,7 +1,7 @@
-{
-  flake.modules.homeManager.starship = {
-    programs.starship = {
-      enable = true;
+{inputs, ...}: {
+  perSystem = {pkgs, ...}: {
+    packages.myStarship = inputs.wrappers.wrappers.starship.wrap {
+      inherit pkgs;
       settings = {
         add_newline = true;
         format = ''

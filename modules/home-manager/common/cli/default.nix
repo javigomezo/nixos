@@ -7,10 +7,7 @@
     imports = [
       inputs.stylix.homeModules.stylix
       self.modules.homeManager.git
-      self.modules.homeManager.starship
       self.modules.homeManager.nixvim
-      self.modules.homeManager.tmux
-      self.modules.homeManager.zsh
       self.modules.homeManager.stylix
       self.modules.homeManager.vars
     ];
@@ -45,7 +42,6 @@
         restic
         ripgrep
         stow
-        tmux
         unzip
         zip
       ];

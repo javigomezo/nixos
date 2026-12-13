@@ -9,6 +9,7 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+    wrappers.url = "github:nix-community/nix-wrapper-modules";
 
     disko = {
       url = "github:nix-community/disko";
