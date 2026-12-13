@@ -106,7 +106,7 @@
 
         if [[ $- == *i* ]]; then
           _nf="''${XDG_CACHE_HOME:-$HOME/.cache}/zsh/nitch"
-          if [[ -n $_nf(#qN.mm-60) ]]; then cat "$_nf"; else nitch | tee "$_nf"; fi
+          if [[ -n $_nf(#qN.mm-60) ]]; then clear;cat "$_nf"; else clear;nitch | tee "$_nf"; fi
           unset _nf
         fi
 

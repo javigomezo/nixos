@@ -23,6 +23,8 @@
       adguardHome
       tvHeadend
       users
+      tmux
+      zsh
     ];
 
     my = {
@@ -79,7 +81,6 @@
     # hardware.raspberry-pi."4".tv-hat.enable = true;
 
     console.enable = false;
-    programs.zsh.enable = true;
     programs.dconf.enable = true;
     environment.systemPackages = with pkgs; [
       libraspberrypi
