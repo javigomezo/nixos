@@ -10,21 +10,21 @@
     ];
   in {
     systemd.tmpfiles.rules = map (x: "d ${x} 0775 javier javier - -") directories;
-    systemd.services.ts-cgnat-teamspeak = {
-      wantedBy = ["multi-user.target"];
-      after = ["tailscaled.service"];
-      partOf = ["tailscaled.service"];
-      path = [pkgs.iptables];
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-      };
-      script = ''
-        until iptables -C INPUT -j ts-input 2>/dev/null; do sleep 1; done
-        iptables -D INPUT -p udp --dport 9987 -s 100.64.0.0/10 -j ACCEPT 2>/dev/null || true
-        iptables -I INPUT 1 -p udp --dport 9987 -s 100.64.0.0/10 -j ACCEPT
-      '';
-    };
+    # systemd.services.ts-cgnat-teamspeak = {
+    #   wantedBy = ["multi-user.target"];
+    #   after = ["tailscaled.service"];
+    #   partOf = ["tailscaled.service"];
+    #   path = [pkgs.iptables];
+    #   serviceConfig = {
+    #     Type = "oneshot";
+    #     RemainAfterExit = true;
+    #   };
+    #   script = ''
+    #     until iptables -C INPUT -j ts-input 2>/dev/null; do sleep 1; done
+    #     iptables -D INPUT -p udp --dport 9987 -s 100.64.0.0/10 -j ACCEPT 2>/dev/null || true
+    #     iptables -I INPUT 1 -p udp --dport 9987 -s 100.64.0.0/10 -j ACCEPT
+    #   '';
+    # };
     virtualisation.oci-containers = {
       containers = {
         ${containerName} = {
