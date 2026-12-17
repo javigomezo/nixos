@@ -1,20 +1,29 @@
 {
   flake.modules.homeManager.nixvim = {
-    programs.nixvim.plugins.lsp = {
-      enable = true;
-      inlayHints = true;
-      lazyLoad.settings = {
-        before.__raw = ''
-          function()
-            require("lz.n").trigger_load("blink.cmp")
-          end
-        '';
-        lazyLoad.settings.event = ["BufReadPre" "BufNewFile" "BufWritePost"];
-      };
-      servers = {
-        lua_ls.enable = true;
-        pyright.enable = true;
-        nixd.enable = true;
+    programs.nixvim = {
+      plugins.lspconfig.enable = true;
+
+      lsp = {
+        inlayHints.enable = true;
+
+        servers = {
+          "*".config.capabilities.__raw = ''
+            require("blink.cmp").get_lsp_capabilities()
+          '';
+
+          lua_ls = {
+            enable = true;
+            config.settings.Lua = {
+              codeLens.enable = true;
+              hint = {
+                enable = true;
+                semicolon = "Disable";
+              };
+            };
+          };
+          pyright.enable = true;
+          nixd.enable = true;
+        };
       };
     };
   };

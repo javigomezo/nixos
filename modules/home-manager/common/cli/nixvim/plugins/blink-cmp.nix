@@ -3,7 +3,7 @@
     programs.nixvim.plugins = {
       blink-cmp = {
         enable = true;
-        lazyLoad.settings.event = "VimEnter";
+        # lazyLoad.settings.event = "VimEnter";
         settings = {
           appearance = {
             kind_icons = {

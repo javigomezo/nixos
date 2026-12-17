@@ -20,8 +20,8 @@
       };
       settings = {
         format_on_save = {
-          timeoutMs = 500;
-          lspFallback = true;
+          timeout_ms = 500;
+          lsp_format = "fallback";
         };
         formatters_by_ft = {
           lua = ["stylua"];
