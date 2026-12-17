@@ -40,6 +40,7 @@
         (python3.withPackages (ps: with ps; [requests]))
         # pyright
         restic
+        fd
         ripgrep
         stow
         unzip

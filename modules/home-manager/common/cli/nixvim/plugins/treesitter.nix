@@ -1,12 +1,27 @@
 {
-  flake.modules.homeManager.nixvim = {
+  flake.modules.homeManager.nixvim = {config, ...}: {
     programs.nixvim.plugins = {
       treesitter = {
         enable = true;
+        grammarPackages = with config.programs.nixvim.plugins.treesitter.package.builtGrammars; [
+          nix
+          lua
+          python
+          bash
+          json
+          yaml
+          toml
+          markdown
+          markdown_inline
+          dockerfile
+          regex
+          vim
+          vimdoc
+          comment
+        ];
         lazyLoad.settings.event = [
-          "BufNewFile"
           "BufReadPost"
-          "BufWritePost"
+          "BufNewFile"
           "DeferredUIEnter"
         ];
         settings = {
@@ -18,6 +33,7 @@
       };
       treesitter-context = {
         enable = true;
+        lazyLoad.settings.event = ["BufReadPost" "BufNewFile"];
       };
     };
     programs.nixvim.plugins.ts-context-commentstring = {

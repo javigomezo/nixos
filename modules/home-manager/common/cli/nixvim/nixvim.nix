@@ -11,6 +11,18 @@
       enable = true;
       defaultEditor = true;
       vimAlias = true;
+      performance = {
+        combinePlugins = {
+          enable = true;
+          standalonePlugins = ["snacks.nvim"];
+        };
+        byteCompileLua = {
+          enable = true;
+          nvimRuntime = true;
+          plugins = true;
+          luaLib = true;
+        };
+      };
       opts = {
         number = true;
         relativenumber = true;

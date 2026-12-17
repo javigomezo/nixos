@@ -1,9 +1,5 @@
 {
   flake.modules.homeManager.nixvim = {pkgs, ...}: {
-    home.packages = with pkgs; [
-      alejandra
-    ];
-
     programs.ruff = {
       enable = true;
       settings = {
@@ -12,11 +8,12 @@
         format.preview = true;
       };
     };
+    programs.nixvim.extraPackages = with pkgs; [alejandra];
     programs.nixvim.plugins.conform-nvim = {
       enable = true;
       lazyLoad.settings = {
         cmd = ["ConformInfo"];
-        event = ["BufWrite"];
+        event = ["BufReadPost" "BufNewFile"];
       };
       settings = {
         format_on_save = {
@@ -26,9 +23,9 @@
         formatters_by_ft = {
           lua = ["stylua"];
           nix = ["alejandra"];
+          python = ["ruff_fix" "ruff_format" "ruff_organize_imports"];
           #python = ["isort" "black"];
-          python = ["ruff_fix" "ruff_organize_imports"];
-          javascript = [["prettierd" "prettier"]];
+          # javascript = [["prettierd" "prettier"]];
           "_" = ["trim_whitespace"];
         };
       };
