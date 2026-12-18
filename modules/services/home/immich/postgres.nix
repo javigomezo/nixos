@@ -9,7 +9,7 @@
     virtualisation.oci-containers = {
       containers = {
         ${containerName} = {
-          image = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0";
+          image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0";
           pull = "newer";
           autoStart = true;
           volumes = [

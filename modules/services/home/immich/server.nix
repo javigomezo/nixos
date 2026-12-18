@@ -3,17 +3,19 @@
     containerName = "immich";
     directories = [
       "${config.my.vars.dockerVolumes}/immich/server/data/upload"
+      "${config.my.vars.dockerVolumes}/immich/server/data/cache"
     ];
   in {
     systemd.tmpfiles.rules = map (x: "d ${x} 0775 javier javier - -") directories;
     virtualisation.oci-containers = {
       containers = {
         "${containerName}" = {
-          image = "ghcr.io/immich-app/${containerName}-server:v3";
+          image = "ghcr.io/immich-app/${containerName}-server:v4";
           pull = "newer";
           autoStart = true;
           volumes = [
             "${config.my.vars.dockerVolumes}/immich/server/data/upload:/usr/src/app/upload"
+            "${config.my.vars.dockerVolumes}/immich/server/data/cache:/cache"
             "/etc/localtime:/etc/localtime:ro"
           ];
           extraOptions = [
