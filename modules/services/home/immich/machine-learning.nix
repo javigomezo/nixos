@@ -9,7 +9,7 @@
     virtualisation.oci-containers = {
       containers = {
         ${containerName} = {
-          image = "ghcr.io/immich-app/${containerName}:v3-openvino";
+          image = "ghcr.io/immich-app/${containerName}:v4-openvino";
           pull = "newer";
           autoStart = true;
           volumes = [
