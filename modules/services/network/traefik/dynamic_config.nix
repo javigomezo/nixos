@@ -99,6 +99,12 @@
               service: "syncthing"
               middlewares:
                 - chain-oauth
+            automorph_obtainium:
+              rule: "Host(`automorph.${config.sops.placeholder.fqdn}`) && PathPrefix(`/repo/`)"
+              service: "automorph@docker"
+              middlewares:
+                - chain-no-oauth
+              priority: 20
           services:
             authelia:
               loadBalancer:

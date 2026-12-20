@@ -1,26 +1,57 @@
 {
-  flake.modules.homeManager.noctalia = {
-    lib,
+  self,
+  inputs,
+  moduleWithSystem,
+  ...
+}: {
+  flake.nixosModules.noctalia = moduleWithSystem ({self', ...}: {
     config,
+    lib,
     ...
-  }: {
-    # imports = [
-    #   inputs.noctalia.homeModules.default
-    # ];
+  }: let
+    # same source as the stylix module, so the two can't drift apart
+    noctalia = self'.packages.myNoctalia.wrap {
+      settings.wallpaper.default.path =
+        self + "/modules/wallpapers/${config.my.vars.wallpaper}";
+    };
+  in {
+    environment.systemPackages = [noctalia];
 
-    programs.noctalia = {
-      enable = true;
-      systemd.enable = true;
+    # replaces programs.noctalia.systemd.enable
+    systemd.user.services.noctalia = {
+      description = "Noctalia shell";
+      wantedBy = ["graphical-session.target"];
+      partOf = ["graphical-session.target"];
+      after = ["graphical-session.target"];
+      serviceConfig = {
+        ExecStart = lib.getExe noctalia;
+        Restart = "on-failure";
+      };
+    };
+  });
+
+  perSystem = {pkgs, ...}: let
+    # bundle the font so the host doesn't need it installed
+    fontsConf = pkgs.writeText "noctalia-fonts.conf" ''
+      <?xml version="1.0"?>
+      <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+      <fontconfig>
+        <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+        <dir>${pkgs.atkinson-hyperlegible-next}/share/fonts</dir>
+      </fontconfig>
+    '';
+  in {
+    packages.myNoctalia = inputs.wrappers.wrappers.noctalia.wrap {
+      inherit pkgs;
+
+      env.FONTCONFIG_FILE = "${fontsConf}";
+
       settings = {
-        wallpaper.default = {
-          path = config.stylix.image;
-        };
-        audio = {
-          enable_sounds = false;
-        };
+        audio.enable_sounds = false;
+
         shell = {
           launch_apps_as_systemd_services = true;
-          font_family = lib.mkForce "Atkinson Hyperlegible Next SemiBold";
+          font_family = "Atkinson Hyperlegible Next SemiBold";
           lang = "es";
           password_style = "random";
           polkit_agent = true;
@@ -34,15 +65,17 @@
         };
 
         theme.templates.builtin_ids = ["luciole"];
+        dock.enabled = false;
+
         bar.widgets.enabled = false;
         bar.main = {
-          background_opacity = lib.mkForce 0;
+          background_opacity = 0;
           capsule = true;
           contact_shadow = true;
           margin_edge = 2;
           margin_ends = 2;
           padding = 6;
-          start = lib.mkForce ["workspaces"];
+          start = ["workspaces"];
           center = ["group:date_group"];
           end = ["notifications" "volume" "group:wireless_group" "battery" "tray" "control-center"];
           capsule_group = [
@@ -58,6 +91,7 @@
             }
           ];
         };
+
         widget = {
           workspaces = {
             show_labels = false;
@@ -66,10 +100,8 @@
           };
           clock.format = "{:%H:%M, %a %d %b}";
         };
-        dock.enabled = false;
-        hooks = {
-          session_unlocked = "sudo systemctl restart logid";
-        };
+
+        hooks.session_unlocked = "sudo systemctl restart logid";
       };
     };
   };

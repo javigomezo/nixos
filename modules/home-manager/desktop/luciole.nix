@@ -14,6 +14,7 @@
           view_mode = "grid";
           background_opacity = 0.82;
           always_show_tab_bar = false;
+          thumbnail_policy = "all";
         };
       };
     };
