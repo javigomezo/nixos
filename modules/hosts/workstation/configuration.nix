@@ -13,6 +13,7 @@
       retroarch
       steam
       syncthing
+      noctalia
     ];
 
     my = {

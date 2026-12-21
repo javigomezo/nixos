@@ -7,7 +7,7 @@
     imports = with self.modules.homeManager; [
       cli
       monitors
-      noctalia
+      # noctalia
       luciole
       gtk
       cliphist
