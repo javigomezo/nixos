@@ -4,6 +4,11 @@
       id = 0;
       name = "default";
       isDefault = true;
+      userChrome = ''
+        .titlebar-spacer[type="pre-tabs"] {
+          display: none !important;
+        }
+      '';
       search = {
         force = true;
         default = "Brave";
@@ -47,6 +52,8 @@
         force = true;
       };
       settings = {
+        # UI
+        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         # UX
         "browser.warnOnQuit" = false;
         "browser.urlbar.trimURLs" = false;

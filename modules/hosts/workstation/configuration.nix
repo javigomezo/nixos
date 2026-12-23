@@ -14,6 +14,7 @@
       steam
       syncthing
       noctalia
+      umbriel
     ];
 
     my = {

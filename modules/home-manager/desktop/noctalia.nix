@@ -21,6 +21,7 @@
       wantedBy = ["graphical-session.target"];
       partOf = ["graphical-session.target"];
       after = ["graphical-session.target"];
+      enableDefaultPath = false;
       serviceConfig = {
         ExecStart = lib.getExe noctalia;
         Restart = "on-failure";

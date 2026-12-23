@@ -12,11 +12,12 @@
       gtk
       cliphist
       kitty
-      uwsm
+      # uwsm
       hyprlock
       hypridle
       firefox
-      hyprland
+      # hyprland
+      umbriel
     ];
     home.pointerCursor.enable = true;
 
