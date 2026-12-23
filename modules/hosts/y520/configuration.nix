@@ -14,6 +14,8 @@
       steam
       stylix
       usbGuard
+      noctalia
+      umbriel
     ];
 
     my = {

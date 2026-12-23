@@ -9,12 +9,13 @@
       # Making legacy nix commands consistent as well, awesome!
       # nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
 
+      optimise.automatic = true;
+
       settings = {
         nix-path = ["nixpkgs=${inputs.nixpkgs}"];
         download-buffer-size = 524288000;
         trusted-users = ["javier"];
         experimental-features = ["nix-command" "flakes"];
-        auto-optimise-store = true;
         warn-dirty = false;
         substituters = [
           "https://cache.nixos.org/"
@@ -24,11 +25,6 @@
           "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         ];
       };
-      #gc = {
-      #  automatic = true;
-      #  dates = "weekly";
-      #  options = "--delete-older-than +3";
-      #};
     };
   };
 }
