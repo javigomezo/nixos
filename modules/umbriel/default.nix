@@ -88,7 +88,7 @@
 
       settings = {
         general = {
-          autostart = ["noctalia msg session lock"];
+          # autostart = ["sleep 1 && noctalia msg session lock"];
           show_cheatsheet = false;
         };
 
