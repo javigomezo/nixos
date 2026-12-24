@@ -81,6 +81,31 @@
           };
         };
 
+        idle = {
+          behavior_order = ["lock" "screen-off" "suspend"];
+          pre_action_fade_seconds = 2.0;
+
+          behavior = {
+            lock = {
+              enabled = true;
+              timeout = 300;
+              action = "lock";
+            };
+
+            screen-off = {
+              enabled = true;
+              timeout = 360;
+              action = "screen_off";
+            };
+
+            suspend = {
+              enabled = true;
+              timeout = 600;
+              action = "lock_and_suspend";
+            };
+          };
+        };
+
         theme = {
           source = "custom";
           custom_palette = "custom";

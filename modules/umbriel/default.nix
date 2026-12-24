@@ -33,7 +33,7 @@
         "Mod+Shift+F" = spawn "env TZ=UTC firefox --private-window";
         "Mod+G" = spawn "umbriel-game-mode";
         "Mod+J" = once "layout-toggle-split";
-        "Mod+L" = spawn "hyprlock";
+        "Mod+L" = spawn "noctalia msg session lock";
         "Mod+M" = spawn "noctalia msg panel-toggle session";
         "Mod+Shift+M" = once "session-quit skip-confirmation";
         "Mod+O" = spawn "obsidian --ozone-platform=wayland --enable-features=UseOzonePlatform,WaylandLinuxDrmSyncobj";
@@ -88,7 +88,7 @@
 
       settings = {
         general = {
-          autostart = ["hyprlock"];
+          autostart = ["noctalia msg session lock"];
           show_cheatsheet = false;
         };
 

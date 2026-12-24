@@ -1,7 +1,7 @@
 {
   flake.modules.homeManager.hypridle = {pkgs, ...}: {
     services.hypridle = {
-      enable = true;
+      enable = false;
       settings = {
         general = {
           lock_cmd = "pidof ${pkgs.hyprlock} || ${pkgs.hyprlock}";
