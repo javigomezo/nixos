@@ -105,6 +105,25 @@
               middlewares:
                 - chain-no-oauth
               priority: 20
+            wizarr:
+              rule: >-
+                Host(`wizarr.${config.sops.placeholder.fqdn}`) && (
+                PathRegexp(`^/j(/.*)?$`) ||
+                PathRegexp(`^/join(/.*)?$`) ||
+                PathRegexp(`^/invitation/process(/.*)?$`) ||
+                PathRegexp(`^/plex/callback(/.*)?$`) ||
+                PathRegexp(`^/wizard(/.*)?$`) ||
+                PathRegexp(`^/reset/.+$`) ||
+                PathRegexp(`^/setup(/.*)?$`) ||
+                PathRegexp(`^/static(/.*)?$`) ||
+                PathRegexp(`^/image-proxy(/.*)?$`) ||
+                PathRegexp(`^/cinema-posters(/.*)?$`) ||
+                Path(`/favicon.ico`)
+                )
+              service: "wizarr@docker"
+              middlewares:
+                - chain-no-oauth
+              priority: 20
           services:
             authelia:
               loadBalancer:
