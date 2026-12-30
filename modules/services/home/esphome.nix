@@ -11,13 +11,13 @@
       # address = "127.0.0.1";
       allowedDevices = [];
     };
-    systemd.services.esphome = {
-      path = [pkgs.esphome-device-builder pkgs.esphome];
-      serviceConfig = {
-        ExecStart = lib.mkForce "${pkgs.esphome-device-builder}/bin/esphome-device-builder --port ${toString config.services.esphome.port} /var/lib/esphome";
-        ReadWritePaths = ["/var/lib/esphome"];
-      };
-    };
+    # systemd.services.esphome = {
+    #   path = [pkgs.esphome-device-builder pkgs.esphome];
+    #   serviceConfig = {
+    #     ExecStart = lib.mkForce "${pkgs.esphome-device-builder}/bin/esphome-device-builder --port ${toString config.services.esphome.port} /var/lib/esphome";
+    #     ReadWritePaths = ["/var/lib/esphome"];
+    #   };
+    # };
     environment.persistence."/persist".directories = lib.mkAfter [
       {
         directory = "/var/lib/esphome";

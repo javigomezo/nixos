@@ -30,9 +30,9 @@
         }
       ];
     };
-    home.packages = with pkgs; [
-      solaar
-    ];
+    # home.packages = with pkgs; [
+    #   solaar
+    # ];
     # home.sessionVariables = {
     #   LIBVA_DRIVER_NAME = "nvidia";
     #   GBM_BACKEND = "nvidia-drm";

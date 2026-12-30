@@ -189,8 +189,8 @@
               };
             }
             {
-              match.app_id = "^md[.]obsidian[.]Obsidian$";
-              default_workspace = "5";
+              match.app_id = "^obsidian";
+              default_workspace = 5;
               opacity = 0.92;
             }
             {

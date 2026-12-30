@@ -56,9 +56,9 @@
           nvidia-vaapi-driver
         ];
       };
-      logitech.wireless = {
-        enable = true;
-      };
+      # logitech.wireless = {
+      #   enable = true;
+      # };
     };
 
     # List packages installed in system profile. To search, run:
@@ -72,18 +72,18 @@
     ];
 
     programs = {
-      autofirma = {
-        enable = true;
-        firefoxIntegration.enable = true;
-      };
-      configuradorfnmt = {
-        enable = true;
-        firefoxIntegration.enable = true;
-      };
+      # autofirma = {
+      #   enable = true;
+      #   firefoxIntegration.enable = true;
+      # };
+      # configuradorfnmt = {
+      #   enable = true;
+      #   firefoxIntegration.enable = true;
+      # };
       gamemode.enable = true;
       dconf.enable = true;
       xfconf.enable = true; # To save thunar changes
-      solaar.enable = true;
+      # solaar.enable = true;
       thunar.plugins = with pkgs.xfce; [
         thunar-archive-plugin
         thunar-volman
