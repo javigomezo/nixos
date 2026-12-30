@@ -56,7 +56,7 @@
           intel-media-driver # For Broadwell (2014) or newer processors. LIBVA_DRIVER_NAME=iHD
           libva-vdpau-driver # Previously vaapiVdpau
           intel-compute-runtime-legacy1
-          intel-ocl # OpenCL support
+          # intel-ocl # OpenCL support
         ];
       };
     };
